@@ -144,3 +144,11 @@ new IntersectionObserver(([g]) => $('.dock').classList.toggle('on', !g.isInterse
 
 // Mobil menü bağlantıya dokununca kapanır
 $$('.menu a').forEach(a => a.addEventListener('click', () => { $('.menu').open = false; }));
+
+// Instagram gönderisi yalnızca ziyaretçi isteyince yüklenir
+$$('.ig').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = b.dataset.src;
+  f.title = `Instagram gönderisi: ${b.dataset.baslik}`;
+  b.replaceWith(f);
+}));

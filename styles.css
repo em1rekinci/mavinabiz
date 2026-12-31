@@ -258,3 +258,15 @@ select:disabled { opacity: .55; }
   .posts iframe { flex: 0 0 85%; scroll-snap-align: start; height: 480px; }
 }
 .skyline { background-color: var(--su); }
+
+.ig { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 240px; padding: 24px; border: 1px solid var(--hat); background: var(--su); text-align: center; }
+.ig span { border: 2px solid var(--turkuaz); border-radius: 6px; padding: 8px 16px; font-weight: 600; color: var(--turkuaz-koyu); }
+.ig small { font-size: 13.5px; }
+.metin { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+.metin h1 { font-size: 34px; margin: 24px 0 16px; }
+.metin h2 { font-size: 22px; margin: 32px 0 8px; }
+.metin p, .metin ul { margin-bottom: 12px; }
+.metin ul { list-style: disc; padding-left: 20px; }
+.metin mark { color: inherit; background: #ffe9a8; }
+@media (max-width: 760px) { .ig { flex: 0 0 85%; scroll-snap-align: start; } }
+.tanitim { max-width: 62ch; font-size: 17px; line-height: 1.7; }
