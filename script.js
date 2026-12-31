@@ -7,15 +7,13 @@ const ILCELER = {
   'İstanbul': 'Adalar,Arnavutköy,Ataşehir,Avcılar,Bağcılar,Bahçelievler,Bakırköy,Başakşehir,Bayrampaşa,Beşiktaş,Beykoz,Beylikdüzü,Beyoğlu,Büyükçekmece,Çatalca,Çekmeköy,Esenler,Esenyurt,Eyüpsultan,Fatih,Gaziosmanpaşa,Güngören,Kadıköy,Kağıthane,Kartal,Küçükçekmece,Maltepe,Pendik,Sancaktepe,Sarıyer,Silivri,Sultanbeyli,Sultangazi,Şile,Şişli,Tuzla,Ümraniye,Üsküdar,Zeytinburnu'.split(','),
 };
 const HIZMETLER = [
-  { ad: 'Pansuman ve yara bakımı', foto: 'https://images.unsplash.com/photo-1559123633-d373e3384f08?auto=format&fit=crop&w=600&h=375&q=75', aciklama: 'Yarayı değerlendirir, pansumanı yapar, iyileşmeyi düzenli takip ederiz.', istem: true },
-  { ad: 'Serum ve vitamin desteği', foto: 'https://images.unsplash.com/photo-1585960691786-a593e76d3847?auto=format&fit=crop&w=600&h=375&q=75', aciklama: 'Hekim önerisi doğrultusunda uygulanır.', istem: true },
-  { ad: 'Tansiyon ve nabız takibi', foto: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=600&h=375&q=75', aciklama: 'Ölçer, sonuçları kayda geçiririz.' },
-  { ad: 'Dikiş (sütür) alımı', foto: 'https://images.pexels.com/photos/5721556/pexels-photo-5721556.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Dikişleri alır, sonrası için bakım bilgisi veririz.' },
-  { ad: 'Sonda takılması ve çıkarılması', foto: 'https://images.pexels.com/photos/35569035/pexels-photo-35569035.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Kontrollü uygulama ve sonrasında takip.' },
-  { ad: 'Ameliyat sonrası bakım', foto: 'https://images.pexels.com/photos/18459702/pexels-photo-18459702.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Taburcu olduktan sonra evde bakım desteği.' },
-  { ad: 'Tedavi desteği', foto: 'https://images.pexels.com/photos/6625631/pexels-photo-6625631.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Hekiminizin istediği tedavinin evde uygulanması.' },
-  { ad: 'Hacamat hakkında bilgi', foto: 'https://images.pexels.com/photos/8312821/pexels-photo-8312821.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', aciklama: 'Uygunluk ve koşullar için bize danışın.' },
-  { ad: 'Kupa masajı hakkında bilgi', foto: 'https://images.pexels.com/photos/8312862/pexels-photo-8312862.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', aciklama: 'Kimler için uygun olduğunu sorun.' },
+  { ad: 'Serum ve Vitamin Desteği', foto: 'https://images.unsplash.com/photo-1585960691786-a593e76d3847?auto=format&fit=crop&w=600&h=375&q=75', aciklama: 'Hekim önerisi doğrultusunda uygulanır.', istem: true },
+  { ad: 'Pansuman ve Yara Bakımı', foto: 'https://images.unsplash.com/photo-1559123633-d373e3384f08?auto=format&fit=crop&w=600&h=375&q=75', aciklama: 'Yarayı değerlendirir, pansumanı yapar, iyileşmeyi düzenli takip ederiz.', istem: true },
+  { ad: 'Sonda Takılması ve Çıkarılması', foto: 'https://images.pexels.com/photos/35569035/pexels-photo-35569035.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Kontrollü uygulama ve sonrasında takip.' },
+  { ad: 'Sütür (Dikiş) Alımı', foto: 'https://images.pexels.com/photos/5721556/pexels-photo-5721556.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Dikişleri alır, sonrası için bakım bilgisi veririz.' },
+  { ad: 'Kupa Masajı', foto: 'https://images.pexels.com/photos/8312862/pexels-photo-8312862.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', aciklama: 'Kimler için uygun olduğunu sorun.' },
+  { ad: 'Ameliyat Sonrası Bakım Desteği', foto: 'https://images.pexels.com/photos/18459702/pexels-photo-18459702.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Taburcu olduktan sonra evde bakım desteği.' },
+  { ad: 'Hekim İstemine Uygun Tedavi Desteği', foto: 'https://images.pexels.com/photos/6625631/pexels-photo-6625631.jpeg?auto=compress&cs=tinysrgb&w=600&h=375&fit=crop', istem: true, aciklama: 'Hekiminizin istediği tedavinin evde uygulanması.' },
 ];
 const $ = (s, k = document) => k.querySelector(s);
 const $$ = (s, k = document) => [...k.querySelectorAll(s)];
