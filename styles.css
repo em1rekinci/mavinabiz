@@ -288,3 +288,8 @@ select:disabled { opacity: .55; }
 .ikon.instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
 .foot .iletisim .ikon img { width: 18px; height: 18px; }
 @media (max-width: 760px) { .iletisim { flex-direction: column; align-items: stretch; width: min(260px, 100%); } }
+
+/* Açılış bölümü alttan net ayrılır */
+.hero { background: var(--su); padding-top: 0; border-bottom: 3px solid var(--hat); }
+.hero .btn.line { background: #fff; }
+.services { border-top: 0; }
