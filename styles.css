@@ -274,3 +274,17 @@ select:disabled { opacity: .55; }
   .top { position: sticky; top: 0; z-index: 6; }
   html { scroll-padding-top: 108px; }
 }
+
+/* Header ayrımı */
+.top { border-bottom: 3px solid var(--turkuaz); box-shadow: 0 8px 24px rgb(11 42 91 / .16); }
+
+/* Küçük iletişim düğmeleri */
+.iletisim { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: auto; }
+.iletisim a { gap: 10px; padding: 8px 18px 8px 8px; border-radius: 999px; font-size: 15px; line-height: 1.3; white-space: nowrap; }
+.iletisim small { font-size: 12px; }
+.ikon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-content: center; }
+.ikon.telefon { background: var(--turkuaz); }
+.ikon.whatsapp { background: #25d366; }
+.ikon.instagram { background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af); }
+.foot .iletisim .ikon img { width: 18px; height: 18px; }
+@media (max-width: 760px) { .iletisim { flex-direction: column; align-items: stretch; width: min(260px, 100%); } }
