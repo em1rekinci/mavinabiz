@@ -61,7 +61,7 @@ function ilceleriDoldur() {
 }
 
 const BASLIK = ['Hangi hizmet için?', 'Nereye, ne zaman gelelim?', 'Son olarak sizi tanıyalım'];
-const ZORUNLU = [['hizmet'], ['sehir', 'ilce', 'gun', 'saat'], ['ad']];
+const ZORUNLU = [['hizmet'], ['sehir', 'ilce', 'gun', 'saat'], ['ad', 'kvkk']];
 let adim = 1;
 
 const oku = () => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
@@ -77,6 +77,7 @@ function satirlar(v) {
     ['Hizmet', v.hizmet],
     ['Yer', `${v.ilce}, ${v.sehir}`],
     ['Gün', `${v.gun}, saat ${v.saat}`],
+    ['Adres', v.adres],
     ['Hekim istemi', istemGerekli(v) ? v.istem : ''],
     ['Ad', v.ad],
     ['Not', v.not],
@@ -97,7 +98,7 @@ function goster(n) {
   $('#ileri').textContent = n === 3 ? 'WhatsApp’ta aç' : 'Devam et';
   $('#istem-alani').hidden = !istemGerekli(v);
   if (n === 3) {
-    $('#ozet').replaceChildren(...satirlar(v).slice(0, 3).flatMap(([a, b]) => {
+    $('#ozet').replaceChildren(...satirlar(v).slice(0, v.adres ? 4 : 3).flatMap(([a, b]) => {
       const dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = a; dd.textContent = b;
       return [dt, dd];
@@ -144,11 +145,3 @@ new IntersectionObserver(([g]) => $('.dock').classList.toggle('on', !g.isInterse
 
 // Mobil menü bağlantıya dokununca kapanır
 $$('.menu a').forEach(a => a.addEventListener('click', () => { $('.menu').open = false; }));
-
-// Instagram gönderisi yalnızca ziyaretçi isteyince yüklenir
-$$('.ig').forEach(b => b.addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = b.dataset.src;
-  f.title = `Instagram gönderisi: ${b.dataset.baslik}`;
-  b.replaceWith(f);
-}));
