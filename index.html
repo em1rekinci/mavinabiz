@@ -55,7 +55,7 @@
 @media(max-width:920px){.visit .wrap{grid-template-columns:1fr;gap:8px}.visit .wrap>div{padding:0 20px 40px}.visit img{height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}}
 /* Mobil: açılış ekranı alt arama çubuğuna kadar, yeni menü */
 @media(max-width:760px){
-.hero{height:calc(100vh - var(--bas) + 100px);height:calc(100svh - var(--bas) + 100px);min-height:580px}
+.hero{height:calc(100vh - var(--bas) + 40px);height:calc(100svh - var(--bas) + 40px);min-height:520px}
 .menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgb(11 42 91/.12);background:#fff;box-shadow:0 4px 14px rgb(11 42 91/.08)}
 .menu[open] summary{background:var(--su)}
 .menu>div{position:fixed;top:calc(var(--bas) + 8px);left:12px;right:12px;width:auto;display:flex;flex-direction:column;padding:8px 20px 20px;background:#fff;border:1px solid rgb(11 42 91/.08);border-radius:20px;box-shadow:0 24px 60px rgb(11 42 91/.22);z-index:30}
@@ -88,6 +88,7 @@
 </head>
 <body>
 <div class="splash" aria-hidden="true"><img src="assets/logo-renkli.png" alt="" width="640" height="200"></div>
+<script>setTimeout(()=>document.querySelector('.splash')?.remove(),1500)</script>
 <a class="skip" href="#hizmetler">İçeriğe geç</a>
 
 <header class="top">
