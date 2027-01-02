@@ -42,7 +42,6 @@
 @media(min-width:921px){.hero{height:calc(100svh - var(--bas));min-height:520px;grid-template-rows:minmax(0,1fr)}.hero>img{height:100%;min-height:0;max-height:none;aspect-ratio:auto}}
 @media(max-width:920px){.hero>img{flex:1 1 0;min-height:220px;max-height:none;aspect-ratio:auto;width:100%;height:auto;object-fit:cover}.hero-text{padding-bottom:28px}}
 @media(max-width:760px){:root{--bas:60px}
-html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 .services{padding-block:28px}.head{margin-bottom:18px}.head p{margin-top:6px;font-size:15.5px}
 .areas{gap:14px}.areas .city img{height:24svh;min-height:150px}#bolgeler{padding-bottom:84px}}
 .top .tel{display:inline-block;padding:10px 20px;border:2px solid var(--lacivert);border-radius:6px;background:var(--lacivert);color:#fff;font-weight:600}
@@ -54,15 +53,48 @@ html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 .visit .wrap>div{padding:48px 5vw 48px 0}
 .visit img{width:100%;height:100%;max-height:none;aspect-ratio:3/2;object-fit:cover;border-radius:0;-webkit-mask-image:linear-gradient(to left,transparent,rgb(0 0 0/.55) 14%,#000 32%);mask-image:linear-gradient(to left,transparent,rgb(0 0 0/.55) 14%,#000 32%)}
 @media(max-width:920px){.visit .wrap{grid-template-columns:1fr;gap:8px}.visit .wrap>div{padding:0 20px 40px}.visit img{height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}}
+/* Mobil: açılış ekranı alt arama çubuğuna kadar, yeni menü */
+@media(max-width:760px){
+.hero{height:calc(100vh - var(--bas) - var(--dock,72px));height:calc(100dvh - var(--bas) - var(--dock,72px));min-height:480px}
+.menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgb(11 42 91/.12);background:#fff;box-shadow:0 4px 14px rgb(11 42 91/.08)}
+.menu[open] summary{background:var(--su)}
+.menu>div{position:fixed;top:calc(var(--bas) + 8px);left:12px;right:12px;width:auto;display:flex;flex-direction:column;padding:8px 20px 20px;background:#fff;border:1px solid rgb(11 42 91/.08);border-radius:20px;box-shadow:0 24px 60px rgb(11 42 91/.22);z-index:30}
+.menu>div>a{padding:16px 2px;border-bottom:1px solid rgb(11 42 91/.08);color:var(--lacivert);font:600 18px 'Wix Madefor Display',sans-serif}
+.menu-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:18px}
+.menu-btn a{padding:14px 8px;text-align:center;border-radius:12px;font-weight:600;border:2px solid var(--lacivert)}
+.menu-btn .ara{color:var(--lacivert)}
+.menu-btn .rand{background:var(--lacivert);color:#fff}
+}
+/* Açılış ekranı: CSS ile kapanır, JS çalışmasa da takılı kalmaz */
+.splash{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#fff;animation:splash-git .4s ease 1.1s forwards}
+.splash img{width:min(70vw,320px);height:auto;animation:splash-gel .7s ease both}
+@keyframes splash-gel{from{opacity:0;transform:scale(.92)}}
+@keyframes splash-git{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.splash{display:none}}
+/* SSS */
+#sorular.faq{display:block;padding-block:64px}
+#sorular h2{text-align:center;margin:0 0 32px}
+#sorular>div{max-width:780px;margin:0 auto;display:grid;gap:12px}
+#sorular details{background:#fff;border:1px solid rgb(11 42 91/.12);border-radius:14px;margin:0;padding:0;transition:box-shadow .2s,border-color .2s}
+#sorular details[open]{border-color:var(--turkuaz);box-shadow:0 10px 28px rgb(11 42 91/.08)}
+#sorular summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;margin:0;list-style:none;cursor:pointer;color:var(--lacivert);font-weight:600;line-height:1.4}
+#sorular summary::-webkit-details-marker{display:none}
+#sorular summary::before{content:none}
+#sorular summary::after{content:"+";position:static;flex:none;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--su);color:var(--lacivert);font-size:20px;font-weight:500;transform:none}
+#sorular details[open] summary::after{content:"−";background:var(--lacivert);color:#fff}
+#sorular details p{margin:0;padding:0 22px 20px;line-height:1.65}
+@media(max-width:760px){#sorular.faq{padding-block:40px}#sorular h2{font-size:24px;margin-bottom:22px}#sorular summary{padding:16px}#sorular details p{padding:0 16px 16px}}
 </style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><img src="assets/logo-renkli.png" alt="" width="640" height="200"></div>
+<script>try{if(sessionStorage.getItem('splash'))document.querySelector('.splash').remove();else sessionStorage.setItem('splash','1')}catch(e){}</script>
 <a class="skip" href="#hizmetler">İçeriğe geç</a>
 
 <header class="top">
   <a href="#" class="logo"><img src="assets/logo-renkli.png" alt="Mavi Nabız Evde Sağlık Hizmetleri" width="640" height="200"></a>
   <nav aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">Hizmet Bölgeleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></nav>
-  <details class="menu"><summary aria-label="Menü"><i></i></summary><div><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">Hizmet Bölgeleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a></div></details>
+  <details class="menu"><summary aria-label="Menü"><i></i></summary><div><a href="#hizmetler">Hizmetler</a><a href="#bolgeler">Hizmet Bölgeleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a><span class="menu-btn"><a class="ara" href="tel:+905318832754">Bizi arayın</a><a class="rand" href="https://wa.me/905318832754" data-randevu>Randevu al</a></span></div></details>
   <a class="tel" href="tel:+905318832754">Bizi arayın</a>
   <a class="btn" href="https://wa.me/905318832754" data-randevu>Randevu al</a>
 </header>
@@ -101,7 +133,7 @@ html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 </section>
 
 <section class="wrap faq" id="sorular" aria-labelledby="h-soru">
-  <h2 id="h-soru">Sık sorulanlar</h2>
+  <h2 id="h-soru">Sık Sorulan Sorular (SSS)</h2>
   <div>
     <details><summary>Annem ya da babam için randevu alabilir miyim?</summary><p>Evet. Formu kendi adınızla doldurun, not kısmına hizmeti kimin alacağını yazın.</p></details>
     <details><summary>Benim ilçeme geliyor musunuz?</summary><p>İlçenizi randevu isteğinde seçin, o gün için uygun olup olmadığımızı WhatsApp’tan söyleyelim.</p></details>
@@ -190,6 +222,12 @@ html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 <script>
 const ust = document.querySelector('.top');
 new ResizeObserver(() => document.documentElement.style.setProperty('--bas', ust.offsetHeight + 'px')).observe(ust);
+</script>
+<script>
+const dock = document.querySelector('.dock');
+new ResizeObserver(() => document.documentElement.style.setProperty('--dock', dock.offsetHeight + 'px')).observe(dock);
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 </script>
 </body>
 </html>
