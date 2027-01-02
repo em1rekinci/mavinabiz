@@ -23,9 +23,13 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 .top nav a{font-size:16px}
-#bilgi,.faq{background:#fff;box-shadow:none;clip-path:none}
-.insta{background:var(--su);box-shadow:0 0 0 100vmax var(--su);clip-path:inset(0 -100vmax)}
-.skyline{background-color:#fff}
+.band,#bilgi,.faq{background:var(--su);box-shadow:0 0 0 100vmax var(--su);clip-path:inset(0 -100vmax)}
+.visit,.insta{background:#fff;box-shadow:none;clip-path:none}
+.skyline{background-color:var(--su)}
+#kutu{margin:auto;width:min(500px,calc(100% - 32px));height:fit-content;max-height:85dvh;border-radius:14px;padding:28px}
+#kutu h3{font-size:23px;margin-bottom:12px}
+#kutu p{margin-bottom:14px}
+#kutu div{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
 .head{text-align:center;max-width:640px;margin:0 auto 40px}
 .head p{margin-top:12px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -64,21 +68,21 @@
 </section>
 
 <section class="wrap services" id="hizmetler" aria-labelledby="h-hizmet">
-  <div class="head"><h2 id="h-hizmet">Evinizde neler yapıyoruz?</h2><p>Hizmeti seçin, randevu isteğinizi WhatsApp’tan gönderin.</p></div>
+  <div class="head"><h2 id="h-hizmet">Mavi Nabız’ı Tanıyın</h2><p>Bilgi almak için hizmetin üzerine dokunun.</p></div>
   <ul class="grid">
-    <li><button type="button" data-randevu data-hizmet="Serum ve Vitamin Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h16v18q0 6-8 6t-8-6zM13 18h16M21 3v5M21 32v6q0 7 8 5t7-11"/></svg>Serum ve Vitamin Desteği</button></li>
-    <li><button type="button" data-randevu data-hizmet="Pansuman ve Yara Bakımı"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="14" rx="7" transform="rotate(-45 24 24)"/><path d="M21 21l6 6M27 21l-6 6"/></svg>Pansuman ve Yara Bakımı</button></li>
-    <li><button type="button" data-randevu data-hizmet="Sonda Takılması ve Çıkarılması"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h20v24q0 6-10 6t-10-6zM20 3h8v4M19 15h10M24 37v8"/></svg>Sonda Takılması ve Çıkarılması</button></li>
-    <li><button type="button" data-randevu data-hizmet="Sütür (Dikiş) Alımı"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="37" r="6"/><circle cx="36" cy="37" r="6"/><path d="M16 32L37 5M32 32L11 5"/></svg>Sütür (Dikiş) Alımı</button></li>
-    <li><button type="button" data-randevu data-hizmet="Kupa Masajı"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V26a10 10 0 0 1 20 0v14M5 40h26M31 40V30a6 6 0 0 1 12 0v10M29 40h17"/></svg>Kupa Masajı</button></li>
-    <li><button type="button" data-randevu data-hizmet="Ameliyat Sonrası Bakım Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Ameliyat Sonrası Bakım Desteği</button></li>
-    <li><button type="button" data-randevu data-hizmet="Hekim İstemine Uygun Tedavi Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Hekim İstemine Uygun Tedavi Desteği</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Serum ve Vitamin Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h16v18q0 6-8 6t-8-6zM13 18h16M21 3v5M21 32v6q0 7 8 5t7-11"/></svg>Serum ve Vitamin Desteği</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Pansuman ve Yara Bakımı"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="14" rx="7" transform="rotate(-45 24 24)"/><path d="M21 21l6 6M27 21l-6 6"/></svg>Pansuman ve Yara Bakımı</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Sonda Takılması ve Çıkarılması"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h20v24q0 6-10 6t-10-6zM20 3h8v4M19 15h10M24 37v8"/></svg>Sonda Takılması ve Çıkarılması</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Sütür (Dikiş) Alımı"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="37" r="6"/><circle cx="36" cy="37" r="6"/><path d="M16 32L37 5M32 32L11 5"/></svg>Sütür (Dikiş) Alımı</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Kupa Masajı"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V26a10 10 0 0 1 20 0v14M5 40h26M31 40V30a6 6 0 0 1 12 0v10M29 40h17"/></svg>Kupa Masajı</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Ameliyat Sonrası Bakım Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Ameliyat Sonrası Bakım Desteği</button></li>
+    <li><button type="button" aria-haspopup="dialog" data-bilgi="Hekim İstemine Uygun Tedavi Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Hekim İstemine Uygun Tedavi Desteği</button></li>
     <li><button type="button" class="cta" data-randevu><span>Emin değil misiniz?</span><span>Randevu al →</span></button></li>
   </ul>
   <ul id="kartlar" hidden></ul>
 </section>
 
-<section class="wrap services" id="bolgeler" aria-labelledby="h-sehir">
+<section class="wrap services band" id="bolgeler" aria-labelledby="h-sehir">
   <div class="head"><h2 id="h-sehir">Hizmet bölgeleri</h2></div>
   <div class="areas">
     <button type="button" class="city" data-randevu data-sehir="İstanbul"><img src="https://images.unsplash.com/photo-1761932852250-bcc20a8f89b8?auto=format&fit=crop&w=1100&h=900&q=75" alt="İstanbul Boğazı kıyısında Ortaköy Camii" loading="lazy" width="1100" height="900"><span><b>İstanbul</b>Randevu al</span></button>
@@ -159,6 +163,13 @@
 
 <div class="dock"><a href="tel:+905318832754">Ara</a><a href="https://wa.me/905318832754" data-randevu>Randevu al</a></div>
 
+<dialog id="kutu" aria-labelledby="kutu-baslik">
+  <h3 id="kutu-baslik"></h3>
+  <p id="kutu-metin"></p>
+  <p><small>Genel bilgilendirmedir, hekim değerlendirmesinin yerini tutmaz.</small></p>
+  <div><button type="button" class="btn" id="kutu-randevu" data-randevu>Randevu al</button><button type="button" class="btn line" id="kutu-kapat">Kapat</button></div>
+</dialog>
+
 <dialog id="panel" aria-labelledby="adim-baslik">
   <form id="form" novalidate>
     <div class="panel-top">
@@ -206,5 +217,27 @@
   </form>
 </dialog>
 <script src="script.js"></script>
+<script>
+const BILGI = {
+  'Serum ve Vitamin Desteği': 'Serum ve vitamin uygulamaları hekim değerlendirmesi ve istemi doğrultusunda yapılır. Varsa reçetenizi, bilinen alerjilerinizi ve kullandığınız ilaçları önceden bildirin.',
+  'Pansuman ve Yara Bakımı': 'Yara değerlendirilir, temizlenir ve uygun şekilde kapatılır. Artan kızarıklık, akıntı veya ateş varsa beklemeden bir sağlık kuruluşuna başvurun.',
+  'Sonda Takılması ve Çıkarılması': 'İşlem hekim istemine göre ve steril koşullarda yapılır. Sonrasında sondanın bakımı ve dikkat edilecek durumlar anlatılır.',
+  'Sütür (Dikiş) Alımı': 'Dikişlerin alınacağı günü işlemi yapan hekim belirler. Yaranın durumu kontrol edilir ve sonrası için bakım bilgisi verilir.',
+  'Kupa Masajı': 'Herkes için uygun olmayabilir. Kan sulandırıcı kullanıyorsanız, cilt sorununuz veya kronik bir hastalığınız varsa önce hekiminize danışın.',
+  'Ameliyat Sonrası Bakım Desteği': 'Taburcu olduktan sonra hekiminizin önerilerine göre evde yara kontrolü, pansuman ve takip desteği verilir.',
+  'Hekim İstemine Uygun Tedavi Desteği': 'Hekiminizin yazdığı tedavi evde uygulanır. Uygulama için güncel hekim istemi veya reçete gerekir.',
+};
+const kutu = document.getElementById('kutu'), dugme = document.getElementById('kutu-randevu');
+document.querySelectorAll('[data-bilgi]').forEach(b => b.addEventListener('click', () => {
+  const ad = b.dataset.bilgi;
+  document.getElementById('kutu-baslik').textContent = ad;
+  document.getElementById('kutu-metin').textContent = BILGI[ad];
+  dugme.dataset.hizmet = ad;
+  kutu.showModal();
+}));
+dugme.addEventListener('click', () => kutu.close());
+document.getElementById('kutu-kapat').addEventListener('click', () => kutu.close());
+kutu.addEventListener('click', e => { if (e.target === kutu) kutu.close(); });
+</script>
 </body>
 </html>
