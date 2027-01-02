@@ -45,6 +45,9 @@
 .grid .acilan .btn{display:inline-block;width:auto;height:auto;padding:9px 18px;border-radius:6px;background:var(--turkuaz);border:0;color:#fff;font-size:15px}
 .grid .cta{min-height:140px}
 @media(max-width:760px){.grid button[data-bilgi],.grid .cta{min-height:0}.grid .acilan{padding:0 16px 16px}}
+/* Fotoğraf yazı zeminine yumuşak geçer */
+.hero>img{-webkit-mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%);mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%)}
+@media(max-width:920px){.hero>img{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}}
 </style>
 </head>
 <body>
