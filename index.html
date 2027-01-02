@@ -55,7 +55,7 @@
 @media(max-width:920px){.visit .wrap{grid-template-columns:1fr;gap:8px}.visit .wrap>div{padding:0 20px 40px}.visit img{height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}}
 /* Mobil: açılış ekranı alt arama çubuğuna kadar, yeni menü */
 @media(max-width:760px){
-.hero{height:calc(100vh - var(--bas) - var(--dock,72px));height:calc(100dvh - var(--bas) - var(--dock,72px));min-height:480px}
+.hero{height:calc(100vh - var(--bas) + 100px);height:calc(100svh - var(--bas) + 100px);min-height:580px}
 .menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid rgb(11 42 91/.12);background:#fff;box-shadow:0 4px 14px rgb(11 42 91/.08)}
 .menu[open] summary{background:var(--su)}
 .menu>div{position:fixed;top:calc(var(--bas) + 8px);left:12px;right:12px;width:auto;display:flex;flex-direction:column;padding:8px 20px 20px;background:#fff;border:1px solid rgb(11 42 91/.08);border-radius:20px;box-shadow:0 24px 60px rgb(11 42 91/.22);z-index:30}
@@ -70,7 +70,7 @@
 .splash img{width:min(70vw,320px);height:auto;animation:splash-gel .7s ease both}
 @keyframes splash-gel{from{opacity:0;transform:scale(.92)}}
 @keyframes splash-git{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.splash{display:none}}
+@media(prefers-reduced-motion:reduce){.splash img{animation:none}}
 /* SSS */
 #sorular.faq{display:block;padding-block:64px}
 #sorular h2{text-align:center;margin:0 0 32px}
@@ -88,7 +88,6 @@
 </head>
 <body>
 <div class="splash" aria-hidden="true"><img src="assets/logo-renkli.png" alt="" width="640" height="200"></div>
-<script>try{if(sessionStorage.getItem('splash'))document.querySelector('.splash').remove();else sessionStorage.setItem('splash','1')}catch(e){}</script>
 <a class="skip" href="#hizmetler">İçeriğe geç</a>
 
 <header class="top">
