@@ -21,6 +21,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&family=Wix+Madefor+Text:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<style>
+:root{--n:#06305c;--t:#0a9ba8;--a:#c9eef8}
+body{background:#fff}
+body .top{display:flex;align-items:center;gap:16px;padding:10px 4%;background:#fff}
+body .top .logo{margin-right:auto}body .top .logo img{width:210px;height:auto}
+body .top nav{gap:24px;margin-right:auto}body .top nav a{color:var(--n);font-weight:500}
+body .top nav a:first-child{border-bottom:3px solid var(--t)}
+body .mn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:99px;background:var(--n);color:#fff;font-weight:600;text-decoration:none}
+body .mn-btn.wa{background:var(--t)}.mn-btn img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.mn-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:36px 6%;background:linear-gradient(110deg,#fff 30%,#e3f5fc)}
+.mn-hero>*{position:relative}.mn-hero h1{color:var(--n);font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.08;margin:0 0 14px;max-width:11em}
+.mn-hero p{color:var(--n);font-size:1.15rem;max-width:25em}
+.mn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.mn-pill{padding:8px 20px;border-radius:99px;background:var(--a);color:var(--n);font-weight:600}
+svg.mn-wave{position:absolute;inset:auto 0 0;width:100%;height:75%}
+.mn-art{display:flex;align-items:center;justify-content:center;gap:10px}
+.mn-art img{width:min(45%,230px);height:auto}.mn-art svg{width:50%}
+.mn-title{display:flex;align-items:center;gap:20px;color:var(--n);text-align:center;font-size:1.6rem}
+.mn-title:before,.mn-title:after{content:"";flex:1;height:2px;background:#8fd3e6}
+body .mn-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mn-cards button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border:0;border-radius:12px;background:#edf5fb;color:var(--n);font:600 1rem/1.3 inherit;font-family:inherit;cursor:pointer}
+.mn-cards svg{width:48px;height:48px;flex:none;fill:none;stroke:var(--n);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mn-cities{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mn-city{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;height:190px;cursor:pointer}
+.mn-city img{width:100%;height:100%;object-fit:cover}
+.mn-city b{position:absolute;inset:auto 0 0;padding:30px 0 12px;color:#fff;font-size:1.3rem;background:linear-gradient(transparent,#06305ccc)}
+body footer .foot{background:var(--n)}
+.mn-links{display:flex;flex-wrap:wrap;gap:28px;margin:14px 0}.mn-links a{color:#fff}
+@media(max-width:900px){body .top nav,body .top>.mn-btn{display:none}body .top .logo img{width:170px}
+.mn-hero{grid-template-columns:1fr;padding:24px 5%}.mn-art{display:none}
+body .mn-cards{grid-template-columns:1fr}.mn-cards button{flex-direction:row;padding:10px 18px;text-align:left}.mn-cards svg{width:36px;height:36px}
+.mn-cities{grid-template-columns:1fr}.mn-city{height:150px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#hizmetler">İçeriğe geç</a>
@@ -28,37 +61,56 @@
 <header class="top">
   <a href="#" class="logo"><img src="assets/logo-renkli.png" alt="Mavi Nabız Evde Sağlık Hizmetleri" width="640" height="200"></a>
   <nav aria-label="Ana menü">
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#ziyaret">Ziyaret</a>
+    <a href="#">Ana Sayfa</a>
+    <a href="#hakkimizda">Hakkımızda</a>
     <a href="#bilgi">Bilgilendirme</a>
-    <a href="#sorular">Sorular</a>
+    <a href="#bolgeler">Hizmet Bölgeleri</a>
+    <a href="#iletisim">İletişim</a>
   </nav>
   <details class="menu"><summary aria-label="Menü"><i></i></summary><div>
-    <a href="#hizmetler">Hizmetler</a>
-    <a href="#ziyaret">Ziyaret</a>
+    <a href="#">Ana Sayfa</a>
+    <a href="#hakkimizda">Hakkımızda</a>
     <a href="#bilgi">Bilgilendirme</a>
-    <a href="#sorular">Sorular</a>
+    <a href="#bolgeler">Hizmet Bölgeleri</a>
+    <a href="#iletisim">İletişim</a>
   </div></details>
-  <a class="tel" href="tel:+905318832754">0531 883 27 54</a>
-  <a class="btn" href="https://wa.me/905318832754" data-randevu>Randevu al</a>
+  <a class="mn-btn" href="tel:+905318832754"><img src="assets/telefon.svg" alt="">Bizi Arayın</a>
+  <a class="mn-btn wa" href="https://wa.me/905318832754"><img src="assets/whatsapp.svg" alt="">WhatsApp</a>
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-text">
+<section class="mn-hero">
+  <svg class="mn-wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M430 300C620 60 780 70 900 150S1100 150 1200 40V130C1050 260 930 250 830 190S610 150 430 300Z" fill="#0a9bc0" opacity=".45"/><path d="M380 300C620 150 760 290 1200 120V300Z" fill="#bfe8f5" opacity=".6"/></svg>
+  <div>
     <h1>Sağlığınız için yanınızdayız.</h1>
-    <p>Pansuman, serum, sonda bakımı, dikiş alımı. Ankara ve İstanbul’da hemşireniz evinize gelir.</p>
-    <div class="actions">
-      <a class="btn big" href="https://wa.me/905318832754" data-randevu>Randevu al</a>
-      <a class="btn big line" href="tel:+905318832754">Bizi arayın</a>
-    </div>
+    <p>Evde profesyonel sağlık ve hemşirelik hizmetleri hakkında güvenilir bilgilendirme.</p>
+    <div class="mn-row"><span class="mn-pill">İstanbul</span><span class="mn-pill">Ankara</span></div>
+    <div class="mn-row"><a class="mn-btn" href="tel:+905318832754"><img src="assets/telefon.svg" alt="">Bizi Arayın</a><a class="mn-btn wa" href="https://wa.me/905318832754"><img src="assets/whatsapp.svg" alt="">WhatsApp</a></div>
   </div>
-  <img src="https://images.unsplash.com/photo-1765896387387-0538bc9f997e?auto=format&w=1600&q=75" alt="Mavi formalı bir hemşire, evdeki yaşlı bir kadının yanında gülümsüyor" width="1600" height="1067" fetchpriority="high">
+  <div class="mn-art" aria-hidden="true">
+    <img src="assets/ikon.png" alt="">
+    <svg viewBox="0 0 220 160" fill="none" stroke="#5bb8d6" stroke-width="5" stroke-linejoin="round"><path d="M70 75L140 20l70 55M88 65v60M192 65v60M125 65h30v28h-30zM140 65v28M125 79h30"/><path d="M0 125h55l12-35 16 65 14-45 9 15h110" stroke="#0a9ba8"/></svg>
+  </div>
 </section>
 
-<section class="wrap services" id="hizmetler" aria-labelledby="h-hizmet">
-  <h2 id="h-hizmet">Evinizde neler yapıyoruz?</h2>
-  <ul class="cards" id="kartlar"></ul>
+<section class="wrap" id="hizmetler" aria-labelledby="h-hizmet">
+  <h2 class="mn-title" id="h-hizmet">Mavi Nabız’ı Tanıyın</h2>
+  <ul class="mn-cards" style="list-style:none;padding:0">
+    <li><button type="button" data-randevu><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="14" rx="7" transform="rotate(-45 24 24)"/><path d="M21 21l6 6M27 21l-6 6"/></svg>Pansuman ve yara bakımı</button></li>
+    <li><button type="button" data-randevu><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h16v18q0 6-8 6t-8-6zM13 18h16M21 3v5M21 32v6q0 7 8 5t7-11"/></svg>Serum uygulamaları</button></li>
+    <li><button type="button" data-randevu><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h20v24q0 6-10 6t-10-6zM20 3h8v4M19 15h10M24 37v8"/></svg>Sonda bakımı</button></li>
+    <li><button type="button" data-randevu><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="37" r="6"/><circle cx="36" cy="37" r="6"/><path d="M16 32L37 5M32 32L11 5"/></svg>Sütür (dikiş) alımı</button></li>
+    <li><button type="button" data-randevu><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8q12 14 0 30-12-16 0-30zM24 38Q4 38 5 19q15 2 19 19 4-17 19-19 1 19-19 19z"/></svg>Hacamat hakkında bilgilendirme</button></li>
+  </ul>
+  <ul id="kartlar" hidden></ul>
+</section>
+
+<section class="wrap" id="bolgeler" aria-labelledby="h-sehir">
+  <h2 class="mn-title" id="h-sehir">Hizmet bölgeleri</h2>
+  <div class="mn-cities">
+    <button type="button" class="mn-city" data-randevu data-sehir="İstanbul"><img src="https://images.unsplash.com/photo-1761932852250-bcc20a8f89b8?auto=format&fit=crop&w=1100&h=900&q=75" alt="İstanbul Boğazı kıyısında Ortaköy Camii" loading="lazy" width="1100" height="900"><b>İstanbul</b></button>
+    <button type="button" class="mn-city" data-randevu data-sehir="Ankara"><img src="https://images.unsplash.com/photo-1789249639701-3f1f6dab8e57?auto=format&fit=crop&w=800&h=900&q=75" alt="Ankara’da ağaçların arkasından yükselen Atakule" loading="lazy" width="800" height="900"><b>Ankara</b></button>
+  </div>
 </section>
 
 <section class="visit" id="ziyaret" aria-labelledby="h-ziyaret">
@@ -74,18 +126,6 @@
       </ol>
     </div>
   </div>
-</section>
-
-<section class="wrap cities" aria-labelledby="h-sehir">
-  <h2 id="h-sehir">Ankara ve İstanbul’da kapınızdayız</h2>
-  <button type="button" class="city" data-randevu data-sehir="Ankara">
-    <img src="https://images.unsplash.com/photo-1789249639701-3f1f6dab8e57?auto=format&fit=crop&w=800&h=900&q=75" alt="Ankara’da ağaçların arkasından yükselen Atakule" loading="lazy" width="800" height="900">
-    <span><b>Ankara</b>Randevu al</span>
-  </button>
-  <button type="button" class="city" data-randevu data-sehir="İstanbul">
-    <img src="https://images.unsplash.com/photo-1761932852250-bcc20a8f89b8?auto=format&fit=crop&w=1100&h=900&q=75" alt="İstanbul Boğazı kıyısında Ortaköy Camii" loading="lazy" width="1100" height="900">
-    <span><b>İstanbul</b>Randevu al</span>
-  </button>
 </section>
 
 <section class="wrap info" id="bilgi" aria-labelledby="h-bilgi">
@@ -130,8 +170,9 @@
   <div class="skyline" aria-hidden="true"></div>
   <div class="foot"><div class="wrap">
     <img src="assets/logo-beyaz.png" alt="Mavi Nabız" width="640" height="200">
-    <p class="tanitim">Mavi Nabız, Ankara ve İstanbul’da evde sağlık hizmeti sunar. Doktor ve hemşire kadromuzla pansuman, serum, sonda bakımı, dikiş alımı ve ameliyat sonrası bakım için evinize geliyoruz.</p>
-    <ul class="iletisim">
+    <nav class="mn-links" aria-label="Alt menü"><a href="kvkk.html">Gizlilik</a><a href="kvkk.html">KVKK</a><a href="#iletisim">İletişim</a></nav>
+    <p class="tanitim" id="hakkimizda">Mavi Nabız, Ankara ve İstanbul’da evde sağlık hizmeti sunar. Doktor ve hemşire kadromuzla pansuman, serum, sonda bakımı, dikiş alımı ve ameliyat sonrası bakım için evinize geliyoruz.</p>
+    <ul class="iletisim" id="iletisim">
       <li><a href="tel:+905318832754"><i class="ikon telefon"><img src="assets/telefon.svg" alt="" width="18" height="18"></i><span><small>Telefon</small>0531 883 27 54</span></a></li>
       <li><a href="https://wa.me/905318832754"><i class="ikon whatsapp"><img src="assets/whatsapp.svg" alt="" width="18" height="18"></i><span><small>WhatsApp hattı</small>0531 883 27 54</span></a></li>
       <li><a href="https://www.instagram.com/mavinabiz/"><i class="ikon instagram"><img src="assets/instagram.svg" alt="" width="18" height="18"></i><span><small>Instagram</small>@mavinabiz</span></a></li>
