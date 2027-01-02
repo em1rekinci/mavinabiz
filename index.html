@@ -48,6 +48,17 @@
 /* Fotoğraf yazı zeminine yumuşak geçer */
 .hero>img{-webkit-mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%);mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%)}
 @media(max-width:920px){.hero>img{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}}
+/* Her bölüm bir ekran */
+:root{--bas:99px}
+.hero{min-height:calc(100vh - var(--bas));min-height:calc(100svh - var(--bas))}
+.services{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--bas));min-height:calc(100svh - var(--bas));padding-block:48px;scroll-margin-top:0}
+@media(min-width:921px){.hero{height:calc(100svh - var(--bas));min-height:520px;grid-template-rows:minmax(0,1fr)}.hero>img{height:100%;min-height:0;max-height:none;aspect-ratio:auto}}
+@media(max-width:920px){.hero>img{flex:1 1 0;min-height:220px;max-height:none;aspect-ratio:auto;width:100%;height:auto;object-fit:cover}.hero-text{padding-bottom:28px}}
+@media(max-width:760px){:root{--bas:60px}
+html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
+.services{padding-block:28px}.head{margin-bottom:18px}.head p{margin-top:6px;font-size:15.5px}
+.grid{gap:8px;margin:0}.grid button[data-bilgi],.grid .cta{padding:11px 14px}.grid svg{width:28px;height:28px}
+.areas{gap:14px}.areas .city img{height:24svh;min-height:150px}#bolgeler{padding-bottom:84px}}
 </style>
 </head>
 <body>
@@ -181,6 +192,10 @@ kartlar.forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-expanded', String(ac));
   b.nextElementSibling.hidden = !ac;
 }));
+</script>
+<script>
+const ust = document.querySelector('.top');
+new ResizeObserver(() => document.documentElement.style.setProperty('--bas', ust.offsetHeight + 'px')).observe(ust);
 </script>
 </body>
 </html>
