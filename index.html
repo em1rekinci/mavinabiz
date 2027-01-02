@@ -28,9 +28,22 @@
 .skyline{background-color:#fff}
 .head{text-align:center;max-width:640px;margin:0 auto 40px}
 .head p{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grid button{display:flex;flex-direction:column;gap:18px;width:100%;height:100%;padding:24px;text-align:left;border:1px solid var(--hat);border-radius:12px;background:#fff;color:var(--lacivert);font-weight:600;line-height:1.35;transition:border-color .15s,box-shadow .15s}
+.grid button:hover{border-color:var(--turkuaz);box-shadow:0 10px 24px rgb(11 42 91/.1)}
+.grid svg{width:40px;height:40px;fill:none;stroke:var(--turkuaz);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.grid .cta{background:var(--lacivert);border-color:var(--lacivert);color:#fff;justify-content:space-between}
 .areas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .areas .city img{height:340px}
+@media(max-width:1080px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:1fr;gap:10px}.grid button{flex-direction:row;align-items:center;padding:16px}.grid svg{width:32px;height:32px;flex:none}.areas{grid-template-columns:1fr}.areas .city img{height:210px}}
+.grid{align-items:start}
+.grid button[data-bilgi]{height:auto;min-height:140px}
+.grid [aria-expanded="true"]{border-color:var(--turkuaz);border-radius:12px 12px 0 0;border-bottom:0}
+.grid .acilan{border:1px solid var(--turkuaz);border-top:0;border-radius:0 0 12px 12px;padding:0 24px 22px;font-size:15.5px}
+.grid .acilan p{margin-bottom:14px}
+.grid .acilan .btn{display:inline-block;width:auto;height:auto;padding:9px 18px;border-radius:6px;background:var(--turkuaz);border:0;color:#fff;font-size:15px}
+.grid .cta{min-height:140px}
 @media(max-width:760px){.grid button[data-bilgi],.grid .cta{min-height:0}.grid .acilan{padding:0 16px 16px}}
 /* Fotoğraf yazı zeminine yumuşak geçer */
 .hero>img{-webkit-mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%);mask-image:linear-gradient(to right,transparent,rgb(0 0 0/.55) 14%,#000 32%)}
@@ -44,6 +57,7 @@
 @media(max-width:760px){:root{--bas:60px}
 html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 .services{padding-block:28px}.head{margin-bottom:18px}.head p{margin-top:6px;font-size:15.5px}
+.grid{gap:8px;margin:0}.grid button[data-bilgi],.grid .cta{padding:11px 14px}.grid svg{width:28px;height:28px}
 .areas{gap:14px}.areas .city img{height:24svh;min-height:150px}#bolgeler{padding-bottom:84px}}
 .top .tel{display:inline-block;padding:10px 20px;border:2px solid var(--lacivert);border-radius:6px;background:var(--lacivert);color:#fff;font-weight:600}
 .top .tel:hover{background:#123a78;border-color:#123a78}
@@ -75,7 +89,22 @@ html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
 </section>
 
 <section class="wrap services" id="hizmetler" aria-labelledby="h-hizmet">
-  <div class="head"><h2 id="h-hizmet">Mavi Nabız’ı Tanıyın</h2><p>Evinizde neler yapıyoruz?</p></div>
+  <div class="head"><h2 id="h-hizmet">Mavi Nabız’ı Tanıyın</h2><p>Bilgi almak için hizmetin üzerine dokunun.</p></div>
+  <ul class="grid">
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-1" data-bilgi="Serum ve Vitamin Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8h16v18q0 6-8 6t-8-6zM13 18h16M21 3v5M21 32v6q0 7 8 5t7-11"/></svg>Serum ve Vitamin Desteği</button><div class="acilan" id="bilgi-1" hidden><p>Serum ve vitamin uygulamaları hekim değerlendirmesi ve istemi doğrultusunda yapılır. Varsa reçetenizi, bilinen alerjilerinizi ve kullandığınız ilaçları önceden bildirin.</p><button type="button" class="btn" data-randevu data-hizmet="Serum ve Vitamin Desteği">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-2" data-bilgi="Pansuman ve Yara Bakımı"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="14" rx="7" transform="rotate(-45 24 24)"/><path d="M21 21l6 6M27 21l-6 6"/></svg>Pansuman ve Yara Bakımı</button><div class="acilan" id="bilgi-2" hidden><p>Yara değerlendirilir, temizlenir ve uygun şekilde kapatılır. Artan kızarıklık, akıntı veya ateş varsa beklemeden bir sağlık kuruluşuna başvurun.</p><button type="button" class="btn" data-randevu data-hizmet="Pansuman ve Yara Bakımı">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-3" data-bilgi="Sonda Takılması ve Çıkarılması"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 7h20v24q0 6-10 6t-10-6zM20 3h8v4M19 15h10M24 37v8"/></svg>Sonda Takılması ve Çıkarılması</button><div class="acilan" id="bilgi-3" hidden><p>İşlem hekim istemine göre ve steril koşullarda yapılır. Sonrasında sondanın bakımı ve dikkat edilecek durumlar anlatılır.</p><button type="button" class="btn" data-randevu data-hizmet="Sonda Takılması ve Çıkarılması">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-4" data-bilgi="Sütür (Dikiş) Alımı"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="37" r="6"/><circle cx="36" cy="37" r="6"/><path d="M16 32L37 5M32 32L11 5"/></svg>Sütür (Dikiş) Alımı</button><div class="acilan" id="bilgi-4" hidden><p>Dikişlerin alınacağı günü işlemi yapan hekim belirler. Yaranın durumu kontrol edilir ve sonrası için bakım bilgisi verilir.</p><button type="button" class="btn" data-randevu data-hizmet="Sütür (Dikiş) Alımı">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-5" data-bilgi="Kupa Masajı"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V26a10 10 0 0 1 20 0v14M5 40h26M31 40V30a6 6 0 0 1 12 0v10M29 40h17"/></svg>Kupa Masajı</button><div class="acilan" id="bilgi-5" hidden><p>Herkes için uygun olmayabilir. Kan sulandırıcı kullanıyorsanız, cilt sorununuz veya kronik bir hastalığınız varsa önce hekiminize danışın.</p><button type="button" class="btn" data-randevu data-hizmet="Kupa Masajı">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-6" data-bilgi="Ameliyat Sonrası Bakım Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Ameliyat Sonrası Bakım Desteği</button><div class="acilan" id="bilgi-6" hidden><p>Taburcu olduktan sonra hekiminizin önerilerine göre evde yara kontrolü, pansuman ve takip desteği verilir.</p><button type="button" class="btn" data-randevu data-hizmet="Ameliyat Sonrası Bakım Desteği">Randevu al</button></div></li>
+    <li><button type="button" aria-expanded="false" aria-controls="bilgi-7" data-bilgi="Hekim İstemine Uygun Tedavi Desteği"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20L24 7l16 13v21H8zM24 22v12M18 28h12"/></svg>Hekim İstemine Uygun Tedavi Desteği</button><div class="acilan" id="bilgi-7" hidden><p>Hekiminizin yazdığı tedavi evde uygulanır. Uygulama için güncel hekim istemi veya reçete gerekir.</p><button type="button" class="btn" data-randevu data-hizmet="Hekim İstemine Uygun Tedavi Desteği">Randevu al</button></div></li>
+    <li><button type="button" class="cta" data-randevu><span>Emin değil misiniz?</span><span>Randevu al →</span></button></li>
+  </ul>
+</section>
+
+<section class="wrap services" id="neler" aria-labelledby="h-neler">
+  <h2 id="h-neler">Evinizde neler yapıyoruz?</h2>
+  <img src="assets/detay.png" alt="Evde sağlık ziyaretinde bir hemşire ve yaşlı bir kadın" loading="lazy" style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:12px;margin:24px 0">
   <ul class="cards" id="kartlar"></ul>
 </section>
 
@@ -166,6 +195,15 @@ html{scroll-snap-type:y proximity}.hero,.services{scroll-snap-align:start}
   </form>
 </dialog>
 <script src="script.js"></script>
+<script>
+const kartlar = document.querySelectorAll('[data-bilgi]');
+kartlar.forEach(b => b.addEventListener('click', () => {
+  const ac = b.getAttribute('aria-expanded') === 'false';
+  kartlar.forEach(k => { k.setAttribute('aria-expanded', 'false'); k.nextElementSibling.hidden = true; });
+  b.setAttribute('aria-expanded', String(ac));
+  b.nextElementSibling.hidden = !ac;
+}));
+</script>
 <script>
 const ust = document.querySelector('.top');
 new ResizeObserver(() => document.documentElement.style.setProperty('--bas', ust.offsetHeight + 'px')).observe(ust);
